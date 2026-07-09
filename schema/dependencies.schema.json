@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://withmarble.com/taxonomy/schema/dependencies.schema.json",
-  "title": "Marble Skill Taxonomy — dependencies",
+  "$id": "https://github.com/alexcatesp/os-taxonomy-es/schema/dependencies.schema.json",
+  "title": "Taxonomía de Aprendizaje LOMLOE — dependencies",
   "type": "object",
   "required": ["version", "edgeCount", "dependencies"],
   "properties": {

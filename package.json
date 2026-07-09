@@ -1,12 +1,13 @@
 {
-  "name": "marble-taxonomy",
+  "name": "os-taxonomy-es",
   "version": "1.0.0",
-  "description": "An open, graph-structured taxonomy of primary/elementary learning.",
+  "description": "Taxonomía abierta y estructurada como grafo del aprendizaje escolar español (LOMLOE, nivel estatal, independiente de comunidad autónoma).",
   "private": true,
   "type": "module",
   "license": "(ODbL-1.0 AND CC-BY-SA-4.0)",
-  "homepage": "https://withmarble.com",
+  "repository": "https://github.com/alexcatesp/os-taxonomy-es",
   "scripts": {
+    "build": "node scripts/build-es.mjs",
     "validate": "node scripts/validate.mjs"
   }
 }

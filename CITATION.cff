@@ -1,19 +1,35 @@
 cff-version: 1.2.0
-message: "If you use this dataset, please cite it as below."
-title: "Marble Skill Taxonomy"
+message: "Si utilizas este dataset, cítalo como se indica a continuación."
+title: "Taxonomía de Aprendizaje LOMLOE (España)"
 abstract: >-
-  An open, graph-structured taxonomy of primary/elementary learning:
-  1,590 micro-topics across 8 subjects, a prerequisite dependency graph,
-  and alignment to national curriculum standards.
+  Taxonomía abierta, estructurada como grafo, del aprendizaje escolar español
+  según las enseñanzas mínimas de la LOMLOE (nivel estatal, común a todas las
+  comunidades autónomas): micro-topics de Infantil, Primaria y ESO, un grafo de
+  prerrequisitos y alineación con las competencias específicas y los saberes
+  básicos de los Reales Decretos 95/2022, 157/2022 y 217/2022.
 type: dataset
-version: "v1"
-date-released: "2026-07-08"
-url: "https://withmarble.com"
-repository-code: "https://github.com/withmarbleapp/os-taxonomy"
+version: "es-v1"
+date-released: "2026-07-09"
+repository-code: "https://github.com/alexcatesp/os-taxonomy-es"
 license: ODbL-1.0
 license-url: "https://opendatacommons.org/licenses/odbl/1-0/"
+keywords:
+  - LOMLOE
+  - currículo
+  - educación
+  - España
+  - taxonomía
+  - Educación Infantil
+  - Educación Primaria
+  - ESO
 authors:
-  - family-names: "Boniface-Chang"
-    given-names: "Guillaume"
-  - name: "Generative Spark, Inc. (Marble)"
-    website: "https://withmarble.com"
+  - name: "Proyecto os-taxonomy-es"
+    website: "https://github.com/alexcatesp/os-taxonomy-es"
+references:
+  - type: generic
+    title: "Marble Skill Taxonomy (v1)"
+    notes: >-
+      El formato de datos y la arquitectura multi-currículo de este proyecto se
+      inspiran en la Marble Skill Taxonomy, © Generative Spark, Inc. (Marble),
+      publicada bajo ODbL 1.0 y CC BY-SA 4.0.
+    url: "https://withmarble.com"

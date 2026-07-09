@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://withmarble.com/taxonomy/schema/topics.schema.json",
-  "title": "Marble Skill Taxonomy — topics",
+  "$id": "https://github.com/alexcatesp/os-taxonomy-es/schema/topics.schema.json",
+  "title": "Taxonomía de Aprendizaje LOMLOE — topics",
   "type": "object",
   "required": ["version", "topicCount", "topics"],
   "properties": {
@@ -22,9 +22,20 @@
           "domain": { "type": ["string", "null"] },
           "name": { "type": ["string", "null"] },
           "description": { "type": "string" },
+          "etapa": { "type": "string", "enum": ["INFANTIL", "PRIMARIA", "ESO"] },
+          "ciclo": { "type": "string" },
+          "cursoInicio": { "type": ["integer", "null"] },
+          "cursoFin": { "type": ["integer", "null"] },
           "ageRangeStart": { "type": ["integer", "null"] },
           "ageRangeEnd": { "type": ["integer", "null"] },
           "centrality": { "type": ["number", "null"] },
+          "competenciasClave": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": ["CCL", "CP", "STEM", "CD", "CPSAA", "CC", "CE", "CCEC"]
+            }
+          },
           "evidence": { "type": "array", "items": { "type": "string" } },
           "assessmentPrompt": { "type": ["string", "null"] },
           "standards": { "type": "array", "items": { "type": "string" } }

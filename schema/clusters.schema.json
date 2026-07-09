@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://withmarble.com/taxonomy/schema/clusters.schema.json",
-  "title": "Marble Skill Taxonomy — clusters",
+  "$id": "https://github.com/alexcatesp/os-taxonomy-es/schema/clusters.schema.json",
+  "title": "Taxonomía de Aprendizaje LOMLOE — clusters",
   "type": "object",
   "required": ["version", "clusterCount", "clusters"],
   "properties": {

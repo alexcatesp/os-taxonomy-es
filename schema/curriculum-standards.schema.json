@@ -1,12 +1,17 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://withmarble.com/taxonomy/schema/curriculum-standards.schema.json",
-  "title": "Marble Skill Taxonomy — curriculum standards",
+  "$id": "https://github.com/alexcatesp/os-taxonomy-es/schema/curriculum-standards.schema.json",
+  "title": "Taxonomía de Aprendizaje LOMLOE — currículo (estándares)",
   "type": "object",
   "required": ["curriculumCount", "curricula"],
   "properties": {
     "note": { "type": "string" },
     "codesOnlySources": { "type": "array", "items": { "type": "string" } },
+    "competenciasClave": {
+      "type": "object",
+      "description": "Las 8 competencias clave del Perfil de salida (LOMLOE), por código.",
+      "additionalProperties": { "type": "string" }
+    },
     "curriculumCount": { "type": "integer", "minimum": 0 },
     "curricula": {
       "type": "array",

@@ -1,88 +1,113 @@
-# Marble Skill Taxonomy
+# Taxonomía de Aprendizaje LOMLOE (España)
 
-An open, structured taxonomy of **what children learn** across the primary/elementary years — decomposed into fine-grained "micro-topics", wired into a prerequisite graph, and aligned to national curriculum standards. Produced by [Marble](https://withmarble.com).
+Una taxonomía abierta y estructurada como **grafo** de **lo que se aprende en la
+escuela española** — descompuesto en «micro-topics» de grano fino, conectados por
+un grafo de prerrequisitos y alineados con el currículo estatal de la **LOMLOE**.
 
-> **Version:** `v1` · **Topics:** 1,590 · **Prerequisite edges:** 3,221 · **Subjects:** 8
+> **Versión:** `es-v1` · **Topics:** 139 · **Prerrequisitos:** 168 · **Áreas/materias:** 16 · **Etapas:** Infantil · Primaria · ESO
 
-## See it
+## Independiente de comunidad autónoma
 
-![The taxonomy as a rotating 3D graph: every dot a micro-topic, colored by subject, wired by prerequisites](media/curriculum-viz.gif)
+En España, el Estado fija las **enseñanzas mínimas** (Reales Decretos de
+currículo), comunes a **todas** las comunidades autónomas; cada comunidad completa
+después su currículo propio. Esta taxonomía se construye **solo** sobre esas
+enseñanzas mínimas estatales, de modo que es válida en cualquier comunidad:
 
-Every dot is a micro-topic, colored by subject; height is age; each thread is a prerequisite ([full-quality video](media/curriculum-viz.mp4)). Explore it interactively at [withmarble.com/curriculum](https://withmarble.com/curriculum) — tap any concept to trace everything a learner must master before it.
+| Etapa | Norma estatal | Topics |
+|---|---|---:|
+| Educación Infantil (2.º ciclo, 3–6 años) | RD 95/2022 | 24 |
+| Educación Primaria (6–12 años) | RD 157/2022 | 65 |
+| Educación Secundaria Obligatoria (12–16 años) | RD 217/2022 | 50 |
 
+## Qué es esto
 
-## What this is
+La mayoría de los datos curriculares son o bien una lista plana de criterios o
+bien están encerrados dentro de un producto. Este dataset es un **grafo conectado
+del aprendizaje**:
 
-Most curriculum data is either a flat list of standards or locked inside a product. This dataset is a **connected graph of learning**:
+- **139 micro-topics** — una única idea enseñable (p. ej. *«Fracciones»*,
+  *«Conciencia fonológica»*, *«Ecuaciones y sistemas»*), cada una con una
+  descripción en lenguaje llano, criterios de **evidencia** de dominio, un tipo
+  (conceptual / procedimental / representacional / lengua / meta), su área,
+  dominio, etapa, ciclo, tramo de edad y las **competencias clave** que desarrolla.
+- **168 dependencias de prerrequisito** — un grafo dirigido acíclico (DAG):
+  *«el topic X depende del prerrequisito Y»*, cada arista etiquetada como
+  `hard`/`soft` y, cuando aplica, con una **razón**. Las cadenas atraviesan las
+  etapas (p. ej. *contar* en Infantil → *números hasta 100* → *fracciones* →
+  *números racionales* en ESO).
+- **Alineación curricular** — cada micro-topic enlaza con las **competencias
+  específicas** (CE) y los **saberes básicos** (SB) del Real Decreto del que se
+  destiló.
+- **Clusters por dominio** — resúmenes por (asignatura, dominio, tramo de edad).
 
-- **1,590 micro-topics** — a single, teachable idea (e.g. *"Building sentences"*, *"Apparent brightness of stars"*), each with a plain-language description, mastery **evidence** criteria, a type (conceptual / procedural / representational / language / meta), a subject + domain, and an approximate age range.
-- **3,221 prerequisite dependencies** — a directed acyclic graph: *"topic X depends on prerequisite Y"*, each edge tagged `hard`/`soft` and carrying a one-line **reason**.
-- **Curriculum alignment** — each micro-topic links to the standards it was distilled from (NGSS, Common Core, the UK National Curriculum, and more).
-- **Domain clusters** — 183 parent-friendly one-paragraph summaries per (subject, domain, age band).
+### Áreas y materias
 
-### Subjects
-
-| Subject | Topics |
-|---|---:|
-| Science | 547 |
-| Mathematics | 503 |
-| English | 286 |
-| History | 90 |
-| Personal & Social Development | 88 |
-| Life Skills | 37 |
-| Computing | 21 |
-| Learning to Learn | 18 |
-
-## Files
-
-All data lives in [`data/`](data/) as UTF-8 JSON. See [`schema/`](schema/) for JSON Schemas and [`manifest.json`](data/manifest.json) for counts + SHA-256 checksums.
-
-| File | What it holds |
+| Etapa | Áreas / materias |
 |---|---|
-| [`data/topics.json`](data/topics.json) | The micro-topics (graph **nodes**). |
-| [`data/dependencies.json`](data/dependencies.json) | Prerequisite **edges** (`topicId` depends on `prerequisiteId`). |
-| [`data/curriculum-standards.json`](data/curriculum-standards.json) | The source curriculum standards, grouped by curriculum. |
-| [`data/clusters.json`](data/clusters.json) | Parent-friendly domain summaries. |
-| [`data/manifest.json`](data/manifest.json) | Counts, per-subject breakdown, per-file checksums. |
+| **Infantil** | Crecimiento en Armonía · Descubrimiento y Exploración del Entorno · Comunicación y Representación de la Realidad |
+| **Primaria** | Conocimiento del Medio · Lengua Castellana y Literatura · Matemáticas · Lengua Extranjera · Educación Artística · Educación Física · Educación en Valores Cívicos y Éticos |
+| **ESO** | Matemáticas · Biología y Geología · Física y Química · Geografía e Historia · Lengua Castellana y Literatura · Lengua Extranjera · Tecnología y Digitalización · Educación Plástica, Visual y Audiovisual · Música · Educación Física · Educación en Valores Cívicos y Éticos |
 
-### A topic
+## Ficheros
+
+Todos los datos viven en [`data/`](data/) como JSON UTF-8. Los JSON Schemas están
+en [`schema/`](schema/) y los recuentos + checksums SHA-256 en
+[`manifest.json`](data/manifest.json).
+
+| Fichero | Qué contiene |
+|---|---|
+| [`data/topics.json`](data/topics.json) | Los micro-topics (**nodos** del grafo). |
+| [`data/dependencies.json`](data/dependencies.json) | **Aristas** de prerrequisito (`topicId` depende de `prerequisiteId`). |
+| [`data/curriculum-standards.json`](data/curriculum-standards.json) | El currículo LOMLOE: competencias específicas, saberes básicos y competencias clave. |
+| [`data/clusters.json`](data/clusters.json) | Resúmenes por dominio. |
+| [`data/manifest.json`](data/manifest.json) | Recuentos, desglose por asignatura/etapa y checksums. |
+
+### Un topic
 
 ```json
 {
-  "id": "mt_N8CpN1EJrP",
+  "id": "mt_HHxeFzUudK",
   "type": "CONCEPTUAL",
-  "subject": "English",
-  "domain": "Grammar & Punctuation",
-  "name": "Building sentences",
-  "description": "Understand that words combine to make sentences — a sentence expresses a complete thought…",
-  "ageRangeStart": 4,
-  "ageRangeEnd": 6,
-  "centrality": 0.257,
+  "subject": "Matemáticas",
+  "domain": "Sentido numérico",
+  "name": "Fracciones",
+  "description": "Interpretar la fracción como parte de un todo y representarla y compararla.",
+  "etapa": "PRIMARIA",
+  "ciclo": "PRI-2",
+  "cursoInicio": 3,
+  "cursoFin": 4,
+  "ageRangeStart": 8,
+  "ageRangeEnd": 10,
+  "centrality": 0.6,
+  "competenciasClave": ["STEM"],
   "evidence": [
-    "Distinguish between complete sentences and fragments",
-    "Compose a complete sentence with a subject and verb"
+    "Representa fracciones sencillas",
+    "Compara fracciones con igual denominador"
   ],
-  "assessmentPrompt": "If {{name}} says something like \"The dog\", can they tell you that's not a complete sentence…?",
-  "standards": ["ccss-ela:L.K.1f", "uk-nc-2013:Eng.App2.Y1.Sent.1"]
+  "standards": ["es-lomloe-primaria:MAT.CE.4", "es-lomloe-primaria:MAT.CE.5", "es-lomloe-primaria:MAT.SB.A"]
 }
 ```
 
-- `id` — stable identifier (`mt_…`), referenced by dependencies and by neighbours.
-- `standards` — keys into `curriculum-standards.json` (`"<curriculum-slug>:<code>"`).
-- `assessmentPrompt` — a natural-language check for the idea. Contains a `{{name}}` placeholder (the child's name); substitute or strip before display.
+- `id` — identificador estable (`mt_…`), determinista (hash del slug de origen).
+- `etapa` / `ciclo` / `cursoInicio` / `cursoFin` — ubicación en el sistema
+  educativo (`INF-2`, `PRI-1..3`, `ESO-12`, `ESO-4`).
+- `competenciasClave` — las competencias del Perfil de salida que se desarrollan
+  (`CCL`, `CP`, `STEM`, `CD`, `CPSAA`, `CC`, `CE`, `CCEC`).
+- `standards` — claves de `curriculum-standards.json` con el formato
+  `"<currículo>:<ÁREA>.<CE|SB>.<n|bloque>"` (competencia específica o saber básico).
 
-### A dependency
+### Una dependencia
 
 ```json
-{ "topicId": "mt__00ZSLnB7p", "prerequisiteId": "mt_VBl1T1sFCM", "strength": "hard",
-  "reason": "Must understand vibrations make sound before finding volume patterns" }
+{ "topicId": "mt_HHxeFzUudK", "prerequisiteId": "mt_Wt35fnHuNZ", "strength": "soft",
+  "reason": null }
 ```
 
-`topicId` **depends on** `prerequisiteId`. Reverse the edge to get "unlocks".
+`topicId` **depende de** `prerequisiteId`. Invierte la arista para obtener «desbloquea».
 
-## Using it
+## Cómo usarlo
 
-Pure data — no runtime, no dependencies. Load the JSON and go.
+Datos puros — sin runtime, sin dependencias. Carga el JSON y listo.
 
 ```js
 import topics from './data/topics.json' with { type: 'json' };
@@ -90,36 +115,41 @@ import deps from './data/dependencies.json' with { type: 'json' };
 
 const byId = new Map(topics.topics.map(t => [t.id, t]));
 const prereqs = deps.dependencies
-  .filter(d => d.topicId === 'mt_N8CpN1EJrP')
+  .filter(d => d.topicId === 'mt_HHxeFzUudK')      // Fracciones
   .map(d => byId.get(d.prerequisiteId).name);
 ```
 
-Validate structure + referential integrity:
+### Regenerar y validar
+
+La fuente curada (las enseñanzas mínimas LOMLOE) vive en
+[`scripts/es-source/`](scripts/es-source/). El dataset de `data/` se genera desde
+ahí de forma determinista:
 
 ```bash
-node scripts/validate.mjs
+npm run build      # genera data/*.json a partir de scripts/es-source/
+npm run validate   # estructura + integridad referencial + DAG + checksums
 ```
 
-## License
+## Licencia
 
-This dataset is **multi-licensed** — read this before you use or redistribute it.
+Este dataset es **multi-licencia** — léelo antes de usarlo o redistribuirlo.
 
-| Layer | License |
+| Capa | Licencia |
 |---|---|
-| **The database** — the collection, structure, IDs, topic↔topic and topic↔standard relationships | [**ODbL 1.0**](LICENSE) — free for research **and** commercial use, **attribution** required, **share-alike** (derivative *databases* must stay open under ODbL). |
-| **The textual content Marble authored** — topic `description`/`name`/`evidence`/`assessmentPrompt`, dependency `reason`s, cluster `summary`s | [**CC BY-SA 4.0**](LICENSE-CONTENT) — same spirit: attribution + share-alike. |
-| **`curriculum-standards.json`** — extracted from third-party frameworks | **Not** Marble's to relicense. Each source is under **its own upstream license** — see [**PROVENANCE.md**](PROVENANCE.md). |
+| **La base de datos** — la colección, estructura, IDs y relaciones topic↔topic y topic↔estándar | [**ODbL 1.0**](LICENSE) — uso libre, también comercial, con **atribución** y **compartir-igual** (las *bases de datos* derivadas siguen abiertas bajo ODbL). |
+| **El texto redactado en el proyecto** — `name`/`description`/`evidence`/`assessmentPrompt` de los topics, `reason` de las dependencias y `summary` de los clusters | [**CC BY-SA 4.0**](LICENSE-CONTENT) — atribución + compartir-igual. |
+| **`curriculum-standards.json`** — estructurado a partir de los Reales Decretos LOMLOE | Información del sector público **reutilizable** (BOE). Ver [**PROVENANCE.md**](PROVENANCE.md). |
 
-**Why share-alike + still commercial-friendly:** ODbL distinguishes a *derivative database* (extend/modify the taxonomy → must stay open) from a *produced work* (use it inside a product, model, or app → stays yours). So you can build a commercial product on this without open-sourcing your product; you only owe back improvements to the *taxonomy itself*.
+### Atribución
 
-### Attribution
+> Taxonomía de Aprendizaje LOMLOE (es-v1) · https://github.com/alexcatesp/os-taxonomy-es · bajo ODbL 1.0 (base de datos) y CC BY-SA 4.0 (contenido). Currículo estructurado a partir de la LOMLOE (BOE). Formato inspirado en la Marble Skill Taxonomy (© Generative Spark, Inc.).
 
-Any use must credit:
+Consulta [PROVENANCE.md](PROVENANCE.md) para las referencias del BOE y
+[CITATION.cff](CITATION.cff) para la cita formal.
 
-> Marble Skill Taxonomy (v1) · © Generative Spark, Inc. (Marble) · https://withmarble.com · licensed under ODbL 1.0 (database) and CC BY-SA 4.0 (content).
+## Qué *no* está aquí
 
-Plus the upstream notices in [PROVENANCE.md](PROVENANCE.md) for any curriculum standards you use. See [CITATION.cff](CITATION.cff) for a formal citation.
-
-## What's *not* here
-
-Deliberately excluded from this release: semantic embeddings (derived, recomputable) and any per-child / user data (never published). See [CHANGELOG.md](CHANGELOG.md).
+Excluido deliberadamente: el texto legal **verbatim** de los Reales Decretos (se
+incluyen descripciones resumidas y estructuradas; consulta el BOE para el texto
+oficial), los currículos propios de cada comunidad autónoma (esto cubre solo el
+nivel estatal), embeddings semánticos y cualquier dato de alumnado.
